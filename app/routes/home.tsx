@@ -17,11 +17,17 @@ type Task = {
   text: string;
 };
 
+let taskIdCounter = 0;
+const generateTaskId = () => {
+  taskIdCounter += 1;
+  return taskIdCounter.toString();
+};
+
 export default function Home() {
   const [tasks, setTasks] = useState<Task[]>([]);
 
   const addTask = (text: string) => {
-    setTasks([...tasks, { id: crypto.randomUUID(), text }]);
+    setTasks([...tasks, { id: generateTaskId(), text }]);
   };
 
   const deleteTask = (id: string) => {

@@ -7,11 +7,11 @@ type TaskInputProps = {
 const TaskInput = ({ onAddTask }: TaskInputProps) => {
   const [inputValue, setInputValue] = useState("");
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.ChangeEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (inputValue.trim()) {
-      onAddTask(inputValue); 
-      setInputValue(""); 
+      onAddTask(inputValue);
+      setInputValue("");
     }
   };
 
